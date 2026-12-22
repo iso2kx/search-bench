@@ -148,6 +148,19 @@ def brave(q: str, k: int = 10) -> list[dict]:
             for x in (r.json().get("web") or {}).get("results") or []][:k]
 
 
+def tinyfish(q: str, k: int = 10) -> list[dict]:
+    """TinySearch (TinyFish). Needs TINYFISH_API_KEY; at most 10 results per call."""
+    key = os.environ.get("TINYFISH_API_KEY")
+    if not key:
+        raise ProviderError("TINYFISH_API_KEY not set")
+    r = requests.get("https://api.search.tinyfish.ai", params={"query": q, "location": "SG", "language": "en"}, timeout=TIMEOUT,
+                     headers={**UA, "X-API-Key": key, "X-TF-Client-Name": "search-bench", "Accept": "application/json"})
+    if r.status_code >= 400:
+        _raise_http(r)
+    return [{"url": x.get("url") or "", "title": x.get("title") or "", "snippet": x.get("snippet") or ""}
+            for x in r.json().get("results") or []][:k]
+
+
 CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache", "searchapi")
 
 
@@ -229,4 +242,4 @@ def _save_json(path: str, data: dict) -> None:
 
 
 PROVIDERS = {"parallel": parallel, "exa": exa, "keenable": keenable, "firecrawl": firecrawl,
-             "brave": brave, "searchapi": searchapi}
+             "brave": brave, "searchapi": searchapi, "tinyfish": tinyfish}

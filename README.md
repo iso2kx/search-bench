@@ -52,6 +52,7 @@ python score.py queries/v1.jsonl results/combined/v1-final.jsonl --mode page --s
 
 Set keys in a `.env` file (never committed): `FIRECRAWL_API_KEY`, `SEARCHAPI_API_KEY`. Exa, Keenable and
 Parallel were called through their free keyless endpoints.
+Optional providers not in the published run: `brave` (`BRAVE_API_KEY`) and `tinyfish` (`TINYFISH_API_KEY`).
 
 ```
 python run.py queries/v1.jsonl exa keenable parallel firecrawl --tag final --rl-pause 120 --max-wait 7200
